@@ -11,12 +11,12 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { SignUp, SignIn } from "@clerk/nextjs";
 import { useSearchParams } from "next/navigation";
 import PlansList from "./_components/plans-list";
 
-function Homepage() {
+function HomepageContent() {
   const [openSheet, setOpenSheet] = useState(false);
   const queryStrings = useSearchParams();
   const form = queryStrings.get("form");
@@ -88,6 +88,14 @@ function Homepage() {
         </SheetContent>
       </Sheet>
     </div>
+  );
+}
+
+function Homepage() {
+  return (
+    <Suspense>
+      <HomepageContent />
+    </Suspense>
   );
 }
 

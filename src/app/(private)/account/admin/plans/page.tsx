@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { getAllPlans } from "@/actions/plans";
 import { Button } from "@/components/ui/button";
 import PageTitle from "@/components/ui/page-title";
